@@ -52,7 +52,7 @@ def main():
         # avsluta
         if key == "Q":
             clear()
-            print(bcolors.RED + "Spelet avsluta..." + bcolors.DEFAULT)
+            print(bcolors.RED + "Spelet avslutas..." + bcolors.DEFAULT)
             break
 
         # restart
