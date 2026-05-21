@@ -1,10 +1,15 @@
 import random
 
-
 def computer_move():
-    # datorn väljer slumpmässigt
-    return random.choice(["Sten", "Påse", "Sax"])
-
+    # Datorn väljer ett tal mellan 1 och 3
+    move_number = random.randint(1, 3)
+    
+    if move_number == 1:
+        return "Sten"
+    elif move_number == 2:
+        return "Sax"
+    else:
+        return "Påse"
 
 def winner(player, computer):
     # avgör vem som vinner

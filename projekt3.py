@@ -5,7 +5,7 @@ from bcolors import bcolors
 
 # rensar skärmen
 def clear():
-    os.system('cls' if os.name == 'nt' else 'clear')
+    os.system('cls')
 
 
 # startskärm
@@ -26,14 +26,14 @@ __     ___   _ _     _  _____  __  __ __  __ _____ _   _   _____ ___ _     _
 """ + bcolors.DEFAULT)
 
     print("\nInstruktioner:")
-    print(bcolors.PURPLE + "1 / R = Sten" + bcolors.DEFAULT)
-    print(bcolors.CYAN + "2 / P = Påse" + bcolors.DEFAULT)
-    print(bcolors.GREEN + "3 / S = Sax" + bcolors.DEFAULT)
+    print(bcolors.PURPLE + "1 / S = Sten" + bcolors.DEFAULT)
+    print(bcolors.GREEN + "2 / X = Sax" + bcolors.DEFAULT)
+    print(bcolors.CYAN + "3 / P = Påse" + bcolors.DEFAULT)
 
     print(bcolors.YELLOW + "\nN = nytt spel" + bcolors.DEFAULT)
     print(bcolors.RED + "Q = avsluta" + bcolors.DEFAULT)
 
-    print(bcolors.YELLOW + "\nTryck [1 / R], [2 / P] eller [3 / S] för att spela!" + bcolors.DEFAULT)
+    print(bcolors.YELLOW + "\nTryck [1 / S], [2 / X] eller [3 / P] för att spela!" + bcolors.DEFAULT)
 
 
 def main():
@@ -62,15 +62,15 @@ def main():
             continue
 
         moves = {
-            "1": "Sten", "R": "Sten",
-            "2": "Påse", "P": "Påse",
-            "3": "Sax", "S": "Sax"
+            "1": "Sten", "S": "Sten",
+            "2": "Sax", "X": "Sax",
+            "3": "Påse", "P": "Påse"
         }
 
         # fel knapp
         if key not in moves:
             clear()
-            print(bcolors.RED + "Fel knapp, använd 1,2,3 eller R,P,S" + bcolors.DEFAULT)
+            print(bcolors.RED + "Fel knapp, använd 1,2,3 eller S,X,P" + bcolors.DEFAULT)
             continue
 
         # spelare
@@ -88,14 +88,12 @@ def main():
         print("Rond", total)
 
         # DATOR
-        print(bcolors.PURPLE + "\nDatorn valde:" + bcolors.DEFAULT)
+        print(bcolors.PURPLE + "\nDatorn valde: " + computer + bcolors.DEFAULT)
         print(game_functions.hand(computer))
-        print(bcolors.PURPLE + computer + bcolors.DEFAULT)
 
         # SPELARE
-        print(bcolors.CYAN + "\nDu valde:" + bcolors.DEFAULT)
+        print(bcolors.CYAN + "\nDu valde: " + player + bcolors.DEFAULT)
         print(game_functions.hand(player))
-        print(bcolors.CYAN + player + bcolors.DEFAULT + "\n")
 
         # resultat
         if result == "win":
